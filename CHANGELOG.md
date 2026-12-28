@@ -10,7 +10,7 @@ Backwards compatible. Update if your app fetches addresses that members type.
 
 ### Security
 
-- `UrlGuard` let through addresses that are not on the public internet: 100.64.0.0/10 (carrier-grade NAT, where Tailscale lives), 198.18.0.0/15, 192.0.0.0/24, and IPv6 addresses that carry a private IPv4 one inside (NAT64 `64:ff9b::/96` and `64:ff9b:1::/48`, 6to4 `2002::/16`). They are refused now.
+- `UrlGuard` let through addresses that are not on the public internet: 100.64.0.0/10 (carrier-grade NAT, where Tailscale lives), 198.18.0.0/15, 192.0.0.0/24, and IPv6 addresses that carry a private IPv4 one inside (NAT64 `64:ff9b::/96` and `64:ff9b:1::/48`, 6to4 `2002::/16`). So did multicast (224.0.0.0/4, `ff00::/8`) and IPv6 outside the public range `2000::/3`, such as `fec0::/10` and `::a.b.c.d`. They are refused now.
 - `LinkSafety::host()` drops a trailing dot. `https://evil.example./` opens the same site as `https://evil.example/`, but it was not found on the block list.
 
 ### Fixed
