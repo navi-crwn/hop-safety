@@ -13,6 +13,7 @@ Die Sicherheitsregeln für URLs und Inhalte der HOP-Familie ([hel.ink](https://h
 | `Hop\Safety\EncryptedNoteLink` | Erkennt eine verschlüsselte NoteHop-Adresse, deren Schlüssel im `#fragment` steht, damit eine App, die Ziele speichert, sie ablehnen kann. `LinkSafety` nutzt sie. |
 | `Hop\Safety\DeepLinks` | Macht aus einem https-Ziel auf dem Host einer bekannten App (YouTube, Spotify, WhatsApp, ...) die `intent://`- und App-Schema-Adressen, die die App öffnen, mit der Originaladresse als Fallback. Liefert einen `DeepLink`. |
 | `Hop\Safety\UrlGuard` | Entscheidet, ob der Server eine URL abrufen darf: nur http oder https, und jede Adresse, zu der der Host auflöst, muss öffentlich sein. Er kann die Verbindung auch an die geprüften Adressen binden. |
+| `Hop\Safety\ClientAddress` | Der Teil einer IP-Adresse, der als ein Besucher zählt: eine IPv4-Adresse ganz, bei IPv6 die ersten 64 Bit. Für Limits und Sperren. |
 | `Hop\Safety\SafeContent` | Bereinigt Benutzerinhalte vor der Anzeige: säubert HTML, macht aus einem unsicheren Link `#` und entfernt, was aus einem `<style>`-Element ausbrechen könnte. |
 | `Hop\Safety\Models\DomainBlacklist` | Das Eloquent-Modell der Tabelle `domain_blacklist`. |
 | `abuse:feeds` | Artisan-Befehl, der die Feeds von URLhaus und OpenPhish herunterlädt. |
@@ -24,7 +25,7 @@ Die Sicherheitsregeln für URLs und Inhalte der HOP-Familie ([hel.ink](https://h
 
 ## Installation
 
-Das Paket ist nicht auf Packagist und hat noch kein getaggtes Release. Füge das Repository zur `composer.json` der App hinzu und trage `dev-main` als Abhängigkeit ein. Wenn du eine feste Version willst, pinne einen Commit:
+Das Paket ist nicht auf Packagist. Füge das Repository zur `composer.json` der App hinzu und verlange ein Versions-Tag:
 
 ```json
 "repositories": [
@@ -34,7 +35,7 @@ Das Paket ist nicht auf Packagist und hat noch kein getaggtes Release. Füge das
     }
 ],
 "require": {
-    "hop/safety": "dev-main"
+    "hop/safety": "^0.2.1"
 }
 ```
 

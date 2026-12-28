@@ -1,8 +1,29 @@
 # Changelog
 
-All notable changes to `hop/safety` are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The package has no tagged release yet, so everything is under Unreleased and apps require `dev-main`.
+All notable changes to `hop/safety` are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions are git tags.
 
 ## [Unreleased]
+
+## [0.2.1] - 2026-12-28
+
+Backwards compatible. Update if your app fetches addresses that members type.
+
+### Security
+
+- `UrlGuard` let through addresses that are not on the public internet: 100.64.0.0/10 (carrier-grade NAT, where Tailscale lives), 198.18.0.0/15, 192.0.0.0/24, and IPv6 addresses that carry a private IPv4 one inside (NAT64 `64:ff9b::/96` and `64:ff9b:1::/48`, 6to4 `2002::/16`). So did multicast (224.0.0.0/4, `ff00::/8`) and IPv6 outside the public range `2000::/3`, such as `fec0::/10` and `::a.b.c.d`. They are refused now.
+- `LinkSafety::host()` drops a trailing dot. `https://evil.example./` opens the same site as `https://evil.example/`, but it was not found on the block list.
+
+### Fixed
+
+- A wildcard entry on the block list with a character that means something in a pattern (`+`, `(`, `/`) could match other hosts, or cause a warning and match nothing. Only `*` is special now.
+
+### Added
+
+- `Hop\Safety\ClientAddress`: who an address counts as, for limits and bans. One IPv4 address, or the first 64 bits of an IPv6 one.
+
+### Changed
+
+- README (and its 8 translations): install a version tag, not `dev-main`.
 
 ## [0.2.0] - 2026-11-12
 
