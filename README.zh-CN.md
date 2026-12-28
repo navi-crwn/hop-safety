@@ -13,6 +13,7 @@ HOP 系列（[hel.ink](https://hel.ink)）的 URL 与内容安全规则，打包
 | `Hop\Safety\EncryptedNoteLink` | 识别加密的 NoteHop 地址（其密钥位于 `#fragment` 中），让保存目标地址的应用可以拒绝它。`LinkSafety` 会用到它。 |
 | `Hop\Safety\DeepLinks` | 把已知应用主机上的 https 目标地址转换为打开该应用的 `intent://` 和应用协议地址,并以原始地址作为回退。返回 `DeepLink`。 |
 | `Hop\Safety\UrlGuard` | 决定服务器能否抓取某个 URL：只允许 http 或 https，并且主机解析出的每个地址都必须是公网地址。它还可以把连接固定到已检查过的地址上。 |
+| `Hop\Safety\ClientAddress` | IP 地址中算作一位访客的部分：IPv4 用完整地址，IPv6 用前 64 位。用于限额和封禁。 |
 | `Hop\Safety\SafeContent` | 在显示前清理用户内容：净化 HTML，把不安全的链接改成 `#`，并去掉可能跳出 `<style>` 元素的内容。 |
 | `Hop\Safety\Models\DomainBlacklist` | `domain_blacklist` 表的 Eloquent 模型。 |
 | `abuse:feeds` | 下载 URLhaus 和 OpenPhish 威胁源的 Artisan 命令。 |
@@ -24,7 +25,7 @@ HOP 系列（[hel.ink](https://hel.ink)）的 URL 与内容安全规则，打包
 
 ## 安装
 
-本包不在 Packagist 上，也还没有打过标签的版本。把仓库加入应用的 `composer.json`，并依赖 `dev-main`。如果需要固定版本，可以锁定某个提交：
+本包不在 Packagist 上。把仓库加入应用的 `composer.json`，并依赖一个版本标签：
 
 ```json
 "repositories": [
@@ -34,7 +35,7 @@ HOP 系列（[hel.ink](https://hel.ink)）的 URL 与内容安全规则，打包
     }
 ],
 "require": {
-    "hop/safety": "dev-main"
+    "hop/safety": "^0.2.1"
 }
 ```
 

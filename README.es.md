@@ -13,6 +13,7 @@ Las reglas de seguridad de URL y contenido de la familia HOP ([hel.ink](https://
 | `Hop\Safety\EncryptedNoteLink` | Reconoce una dirección cifrada de NoteHop, cuya clave está en el `#fragment`, para que una app que guarda destinos pueda rechazarla. `LinkSafety` la usa. |
 | `Hop\Safety\DeepLinks` | Convierte un destino https en el host de una aplicación conocida (YouTube, Spotify, WhatsApp, ...) en las direcciones `intent://` y de esquema de app que abren la aplicación, con la dirección original como alternativa. Devuelve un `DeepLink`. |
 | `Hop\Safety\UrlGuard` | Decide si el servidor puede descargar una URL: solo http o https, y cada dirección a la que resuelve el host debe ser pública. También puede fijar la conexión a las direcciones que comprobó. |
+| `Hop\Safety\ClientAddress` | La parte de una dirección IP que cuenta como un visitante: una dirección IPv4 entera, o los primeros 64 bits de una IPv6. Para límites y bloqueos. |
 | `Hop\Safety\SafeContent` | Limpia el contenido del usuario antes de mostrarlo: sanea el HTML, convierte un enlace inseguro en `#` y elimina lo que podría salir de un elemento `<style>`. |
 | `Hop\Safety\Models\DomainBlacklist` | El modelo Eloquent de la tabla `domain_blacklist`. |
 | `abuse:feeds` | Comando de Artisan que descarga las fuentes de URLhaus y OpenPhish. |
@@ -24,7 +25,7 @@ Las reglas de seguridad de URL y contenido de la familia HOP ([hel.ink](https://
 
 ## Instalación
 
-El paquete no está en Packagist y aún no tiene versiones etiquetadas. Añade el repositorio al `composer.json` de la app y requiere `dev-main`. Fija un commit si quieres una versión estable:
+El paquete no está en Packagist. Añade el repositorio al `composer.json` de la app y pide una versión etiquetada:
 
 ```json
 "repositories": [
@@ -34,7 +35,7 @@ El paquete no está en Packagist y aún no tiene versiones etiquetadas. Añade e
     }
 ],
 "require": {
-    "hop/safety": "dev-main"
+    "hop/safety": "^0.2.1"
 }
 ```
 

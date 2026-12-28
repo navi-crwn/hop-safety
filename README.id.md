@@ -13,6 +13,7 @@ Aturan keamanan URL dan konten untuk keluarga HOP ([hel.ink](https://hel.ink)), 
 | `Hop\Safety\EncryptedNoteLink` | Mengenali alamat NoteHop terenkripsi, yang kuncinya ada di `#fragment`, agar aplikasi yang menyimpan alamat tujuan bisa menolaknya. `LinkSafety` memakainya. |
 | `Hop\Safety\DeepLinks` | Mengubah tujuan https pada host aplikasi yang dikenal (YouTube, Spotify, WhatsApp, ...) menjadi alamat `intent://` dan skema aplikasi yang membuka aplikasinya, dengan alamat asli sebagai fallback. Mengembalikan `DeepLink`. |
 | `Hop\Safety\UrlGuard` | Menentukan apakah server boleh mengambil sebuah URL: hanya http atau https, dan setiap alamat hasil resolusi host harus publik. Kelas ini juga bisa mengunci koneksi ke alamat yang sudah dicek. |
+| `Hop\Safety\ClientAddress` | Bagian alamat IP yang dihitung sebagai satu pengunjung: alamat IPv4 utuh, atau 64 bit pertama alamat IPv6. Untuk batas dan pemblokiran. |
 | `Hop\Safety\SafeContent` | Membersihkan konten pengguna sebelum ditampilkan: menyaring HTML, mengubah tautan yang tidak aman menjadi `#`, dan membuang apa pun yang bisa keluar dari elemen `<style>`. |
 | `Hop\Safety\Models\DomainBlacklist` | Model Eloquent untuk tabel `domain_blacklist`. |
 | `abuse:feeds` | Perintah Artisan yang mengunduh feed URLhaus dan OpenPhish. |
@@ -24,7 +25,7 @@ Aturan keamanan URL dan konten untuk keluarga HOP ([hel.ink](https://hel.ink)), 
 
 ## Instalasi
 
-Paket ini tidak ada di Packagist dan belum punya rilis bertag. Tambahkan repositori ke `composer.json` aplikasi dan minta `dev-main`. Kunci ke satu commit jika ingin versi yang tetap:
+Paket ini tidak ada di Packagist. Tambahkan repositori ke `composer.json` aplikasi dan minta versi bertag:
 
 ```json
 "repositories": [
@@ -34,7 +35,7 @@ Paket ini tidak ada di Packagist dan belum punya rilis bertag. Tambahkan reposit
     }
 ],
 "require": {
-    "hop/safety": "dev-main"
+    "hop/safety": "^0.2.1"
 }
 ```
 

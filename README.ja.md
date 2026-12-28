@@ -13,6 +13,7 @@ HOP ファミリー（[hel.ink](https://hel.ink)）の URL とコンテンツの
 | `Hop\Safety\EncryptedNoteLink` | 鍵が `#fragment` にある暗号化された NoteHop アドレスを見分け、遷移先を保存するアプリがそれを拒否できるようにします。`LinkSafety` が使います。 |
 | `Hop\Safety\DeepLinks` | 既知のアプリ(YouTube、Spotify、WhatsApp など)のホストにある https の宛先を、アプリを開く `intent://` とアプリスキームのアドレスに変換し、元のアドレスをフォールバックにします。`DeepLink` を返します。 |
 | `Hop\Safety\UrlGuard` | サーバーがその URL を取得してよいかを決めます。http か https のみで、ホストが解決されるアドレスはすべて公開アドレスである必要があります。接続を確認済みのアドレスに固定することもできます。 |
+| `Hop\Safety\ClientAddress` | IP アドレスのうち、一人の訪問者として数える部分です。IPv4 はアドレス全体、IPv6 は先頭の 64 ビットです。制限とブロックに使います。 |
 | `Hop\Safety\SafeContent` | 表示前にユーザーのコンテンツをきれいにします。HTML をサニタイズし、安全でないリンクを `#` に変え、`<style>` 要素の外に抜け出せるものを取り除きます。 |
 | `Hop\Safety\Models\DomainBlacklist` | `domain_blacklist` テーブルの Eloquent モデルです。 |
 | `abuse:feeds` | URLhaus と OpenPhish のフィードをダウンロードする Artisan コマンドです。 |
@@ -24,7 +25,7 @@ HOP ファミリー（[hel.ink](https://hel.ink)）の URL とコンテンツの
 
 ## インストール
 
-このパッケージは Packagist になく、タグ付きのリリースもまだありません。アプリの `composer.json` にリポジトリを追加して `dev-main` を require してください。バージョンを固定したい場合はコミットを指定します。
+このパッケージは Packagist にはありません。アプリの `composer.json` にリポジトリを追加し、バージョンのタグを指定して require してください。
 
 ```json
 "repositories": [
@@ -34,7 +35,7 @@ HOP ファミリー（[hel.ink](https://hel.ink)）の URL とコンテンツの
     }
 ],
 "require": {
-    "hop/safety": "dev-main"
+    "hop/safety": "^0.2.1"
 }
 ```
 
